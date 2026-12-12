@@ -64,7 +64,9 @@ describe('Booking Endpoints & Concurrency', () => {
     expect(res.body.totalAmount).toBe(3000);
     expect(res.body.status).toBe('confirmed');
 
-    const eventsRes = await request(app).get('/api/events');
+    const eventsRes = await request(app)
+      .get('/api/events')
+      .set('Authorization', `Bearer ${userToken}`);
     expect(eventsRes.body[0].availableSeats).toBe(7);
   });
 
@@ -101,7 +103,9 @@ describe('Booking Endpoints & Concurrency', () => {
     const statuses = [res1.status, res2.status].sort();
     expect(statuses).toEqual([201, 400]);
 
-    const eventsRes = await request(app).get('/api/events');
+    const eventsRes = await request(app)
+      .get('/api/events')
+      .set('Authorization', `Bearer ${user1Token}`);
     expect(eventsRes.body[0].availableSeats).toBe(0);
   });
 
@@ -143,7 +147,9 @@ describe('Booking Endpoints & Concurrency', () => {
     expect(cancelRes.status).toBe(200);
     expect(cancelRes.body.status).toBe('cancelled');
 
-    const eventsRes = await request(app).get('/api/events');
+    const eventsRes = await request(app)
+      .get('/api/events')
+      .set('Authorization', `Bearer ${userToken}`);
     expect(eventsRes.body[0].availableSeats).toBe(5);
   });
 });
