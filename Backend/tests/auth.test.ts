@@ -8,7 +8,9 @@ import app from '../app';
 let mongoServer: MongoMemoryServer;
 
 beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
+  mongoServer = await MongoMemoryServer.create({
+    binary: { version: '8.0.4' },
+});
   await mongoose.connect(mongoServer.getUri());
 });
 
