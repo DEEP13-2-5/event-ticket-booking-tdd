@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-cream font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, rgba(242, 83, 43, 0.09), transparent 65%),
+      radial-gradient(760px 380px at 96% 4%, rgba(244, 185, 66, 0.11), transparent 68%);
+  }
+
+  ::selection {
+    @apply bg-ember text-cream;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='date'],
+  input[type='datetime-local'] {
+    color-scheme: light;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #efe7d8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c9bda9;
+    border: 2px solid #efe7d8;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a99a83;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.24em] sm:text-[11px];
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ember/25 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-cream hover:-translate-y-0.5 hover:bg-ember hover:shadow-lift;
+  }
+
+  .btn-accent {
+    @apply bg-ember text-cream hover:-translate-y-0.5 hover:bg-ink hover:shadow-lift;
+  }
+
+  .btn-ghost {
+    @apply border border-ink/15 bg-transparent text-ink hover:border-ink/30 hover:bg-ink/[0.04];
+  }
+
+  .btn-light {
+    @apply bg-cream text-ink hover:-translate-y-0.5 hover:bg-saffron;
+  }
+
+  .btn-dark-ghost {
+    @apply border border-cream/20 bg-transparent text-cream hover:border-cream/40 hover:bg-cream/[0.06];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-ink/15 bg-white/70 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-ink/45 focus:bg-white focus:ring-4 focus:ring-ember/10;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-ink/55;
+  }
+
+  .field-dark {
+    @apply w-full rounded-2xl border border-cream/15 bg-cream/[0.055] px-4 py-3 text-sm text-cream outline-none transition placeholder:text-cream/35 focus:border-saffron/70 focus:bg-cream/[0.09] focus:ring-4 focus:ring-saffron/10;
+  }
+
+  select.field,
+  select.field-dark {
+    @apply appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2314120f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  select.field-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f5efe3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  .field-label-dark {
+    @apply mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-cream/50;
+  }
+
+  .surface {
+    @apply rounded-[28px] border border-ink/10 bg-paper;
+  }
+
+  .nav-link {
+    @apply relative rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/[0.05] hover:text-ink;
+  }
+
+  .nav-link-active {
+    @apply bg-ink text-cream hover:bg-ink hover:text-cream;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/65;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-ink/[0.07];
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- Editorial poster system ---------- */
+
+.poster-concert {
+  background:
+    radial-gradient(110% 95% at 12% 8%, #ff9c6b 0%, transparent 48%),
+    radial-gradient(120% 120% at 92% 88%, #ffd166 0%, transparent 42%),
+    linear-gradient(135deg, #ef4d2a 0%, #b5232e 52%, #4b1118 100%);
+}
+
+.poster-conference {
+  background:
+    radial-gradient(110% 100% at 90% 0%, #9de2dc 0%, transparent 48%),
+    radial-gradient(90% 90% at 0% 100%, #476e8f 0%, transparent 55%),
+    linear-gradient(135deg, #173f4f 0%, #1f6070 48%, #0a202b 100%);
+}
+
+.poster-sports {
+  background:
+    radial-gradient(100% 100% at 8% 0%, #e4f56a 0%, transparent 44%),
+    radial-gradient(90% 100% at 100% 100%, #48a66b 0%, transparent 56%),
+    linear-gradient(135deg, #28553b 0%, #173325 55%, #091a12 100%);
+}
+
+.poster-theatre {
+  background:
+    radial-gradient(80% 90% at 50% 0%, #ffd27a 0%, transparent 52%),
+    radial-gradient(100% 100% at 96% 92%, #b34d8d 0%, transparent 52%),
+    linear-gradient(140deg, #41233f 0%, #6b2d52 48%, #1e0f22 100%);
+}
+
+.poster-other {
+  background:
+    radial-gradient(100% 100% at 10% 0%, #f4b942 0%, transparent 45%),
+    radial-gradient(100% 100% at 90% 100%, #cf6d4a 0%, transparent 46%),
+    linear-gradient(135deg, #4e4334 0%, #2b241c 55%, #14120f 100%);
+}
+
+.poster-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.poster-rings {
+  background-image: repeating-radial-gradient(
+    circle at 82% 18%,
+    rgba(255, 255, 255, 0.24) 0 1px,
+    transparent 1px 18px
+  );
+}
+
+.ticket-cut {
+  position: relative;
+}
+
+.ticket-cut::before,
+.ticket-cut::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f5efe3;
+}
+
+.ticket-cut::before {
+  top: -11px;
+}
+
+.ticket-cut::after {
+  bottom: -11px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3.5s ease-in-out infinite;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-rise,
+  .animate-toast-in,
+  .animate-pulse-soft,
+  .spin {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

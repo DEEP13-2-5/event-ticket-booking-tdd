@@ -39,6 +39,7 @@ async function createEvent(
   options: {
     eventCode: string;
     name?: string;
+    venue?: string;
     category?: string;
     date?: string;
     price?: number;
@@ -51,7 +52,7 @@ async function createEvent(
     .send({
       eventCode: options.eventCode,
       name: options.name ?? 'Jazz Evening',
-      venue: 'Surat Arena',
+      venue: options.venue ?? 'Surat Arena',
       category: options.category ?? 'concert',
       date: options.date ?? '2027-05-15T19:00:00.000Z',
       price: options.price ?? 1000,
@@ -89,6 +90,7 @@ describe('Event Ticket Booking kata requirements', () => {
     await createEvent(adminToken, {
       eventCode: 'TECH-002',
       name: 'Tech Summit',
+      venue: 'Mumbai BKC',
       category: 'conference',
       price: 500,
       date: '2027-05-16T19:00:00.000Z',
@@ -111,6 +113,13 @@ describe('Event Ticket Booking kata requirements', () => {
     expect(search.status).toBe(200);
     expect(search.body).toHaveLength(1);
     expect(search.body[0].eventCode).toBe('JAZZ-002');
+
+    const venueSearch = await request(app)
+      .get('/api/events/search?venue=Mumbai%20BKC')
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(venueSearch.status).toBe(200);
+    expect(venueSearch.body).toHaveLength(1);
+    expect(venueSearch.body[0].eventCode).toBe('TECH-002');
   });
 
   it('updates events with PUT and rejects a duplicate event code', async () => {
