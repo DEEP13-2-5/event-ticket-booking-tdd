@@ -99,7 +99,9 @@ describe('Event Endpoints', () => {
         totalSeats: 200,
       });
 
-    const res = await request(app).get('/api/events?search=Surat');
+    const res = await request(app)
+      .get('/api/events?search=Surat')
+      .set('Authorization', `Bearer ${adminToken}`);
     expect(res.status).toBe(200);
     expect(res.body.length).toBe(1);
     expect(res.body[0].title).toBe('Arijit Singh Live');
