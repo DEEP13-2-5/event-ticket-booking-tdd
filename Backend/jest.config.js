@@ -6,6 +6,7 @@ const tsJestTransformCfg = createDefaultPreset().transform;
 module.exports = {
   testEnvironment: "node",
   testTimeout: 60000,
+  testPathIgnorePatterns: ["/node_modules/", "/dist/"],
   transform: {
     ...tsJestTransformCfg,
   },

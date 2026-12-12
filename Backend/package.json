@@ -7,7 +7,10 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "build": "tsc",
+    "dev": "ts-node-dev --respawn --transpile-only server.ts",
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -39,5 +42,8 @@
     "ts-jest": "^29.4.15",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "mongodb": "7.5.0"
   }
 }
