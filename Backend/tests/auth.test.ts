@@ -1,5 +1,7 @@
 import request from 'supertest';
 import mongoose from 'mongoose';
+import '@jest/globals';
+import { describe, it, expect, beforeAll, afterEach, afterAll } from '@jest/globals';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../app';
 
@@ -85,3 +87,4 @@ describe('Auth Endpoints', () => {
     expect(res.status).toBe(401);
   });
 });
+
